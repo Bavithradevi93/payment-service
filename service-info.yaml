@@ -1,0 +1,13 @@
+# Service metadata - parsed by Jenkins to build the service knowledge graph
+name: payment-service
+description: Payment orchestration API
+owner: team-payment-service
+tier: 2
+language: nodejs
+port: 3002
+datastore: postgres-paymentsvc
+depends_on:
+  http: [payments]
+events:
+  publishes: [payment.completed, payment.failed]
+  consumes: [order.created]
